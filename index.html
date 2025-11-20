@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    grid-template-rows: repeat(4, 60px);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    user-select: none;
+  }
+
+  .cell.selected {
+    border-color: blue;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Letter Grid Checker</h2>
+<div class="grid" id="grid"></div>
+<button id="checkBtn">Check</button>
+
+<script>
+  const letters = ['J', 'j', 'G', 'g', 'A', 'a', 'P', 'p'];
+  const rows = 4;
+  const cols = 5;
+  const grid = document.getElementById('grid');
+
+  // Create grid
+  for (let i = 0; i < rows * cols; i++) {
+    const cell = document.createElement('div');
+    cell.classList.add('cell');
+    // Randomly assign a letter for demonstration
+    cell.textContent = letters[Math.floor(Math.random() * letters.length)];
+    cell.addEventListener('click', () => {
+      cell.classList.toggle('selected');
+    });
+    grid.appendChild(cell);
+  }
+
+  // Check button functionality
+  const checkBtn = document.getElementById('checkBtn');
+  checkBtn.addEventListener('click', () => {
+    document.querySelectorAll('.cell.selected').forEach(cell => {
+      if (cell.textContent === 'G' || cell.textContent === 'g') {
+        cell.style.borderColor = 'green';
+      } else {
+        cell.style.borderColor = 'red';
+      }
+      cell.classList.remove('selected');
+    });
+  });
+</script>
+
+</body>
+</html>
